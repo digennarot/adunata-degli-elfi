@@ -411,3 +411,7 @@ tmp.unlink()
 print("voci di diario", len(journal), "pagine", sum(len(j["pages"]) for j in journal), "link", len(links),
       "mostri SRD collegati", sum("Compendium" in x for x in links), "file", len(files))
 print("modulo in", OUT)
+# Pacchetto per la release: lo zip indicato da "download" nel manifesto, con module.json alla radice.
+for junk in ("LOCK", "LOG", "LOG.old"):
+    (OUT / "packs" / "avventura" / junk).unlink(missing_ok=True)
+print("pacchetto in", shutil.make_archive(str(HERE / "eclissi-di-lunargenta"), "zip", OUT))
