@@ -14,3 +14,15 @@ Tieni i file nella stessa cartella: la guida usa percorsi relativi.
 ## Crediti
 
 Materiale amatoriale non ufficiale, senza legami con Blizzard Entertainment o Wizards of the Coast. World of Warcraft e le immagini di gioco sono di Blizzard Entertainment. Gli screenshot in `mappe/storia` sono di utenti di Wowhead (Rantsi, sacreddevil, Delict) e sono qui solo per uso personale al tavolo: non vanno ripubblicati. L'impostazione narrativa si ispira a *Curse of Strahd: Reloaded* di DragnaCarta; i testi sono originali.
+
+## Modulo per Foundry VTT
+
+La cartella `foundry` contiene lo script che trasforma la guida nel modulo «L'Eclissi di Lunargenta» per Foundry VTT 14 con il sistema dnd5e: diario del master, cinque mostri, quattro tesori e nove scene.
+
+Con Foundry chiuso:
+
+```
+python foundry/build.py
+```
+
+Il modulo finisce nella cartella `Data/modules/eclissi-di-lunargenta` di Foundry. Nel mondo di gioco attiva il modulo, apri il compendio «L'Eclissi di Lunargenta» e importa l'avventura. Dopo una modifica alla guida, rilancia lo script e importa di nuovo: le voci vengono aggiornate, non duplicate.

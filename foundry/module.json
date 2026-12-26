@@ -1,0 +1,14 @@
+{
+  "id": "eclissi-di-lunargenta",
+  "title": "L'Eclissi di Lunargenta",
+  "description": "«Adunata degli Elfi»: avventura amatoriale per D&D 5e (regole 2024) ad Azeroth: diario del master, mostri, tesori e mappe. Apri il compendio «L'Eclissi di Lunargenta» e importa l'avventura.",
+  "version": "1.0.0",
+  "compatibility": { "minimum": "14", "verified": "14.370" },
+  "relationships": { "systems": [{ "id": "dnd5e", "type": "system", "compatibility": { "minimum": "6.0.0" } }] },
+  "esmodules": ["eclissi.mjs"],
+  "styles": ["eclissi.css"],
+  "packs": [
+    { "name": "avventura", "label": "L'Eclissi di Lunargenta", "path": "packs/avventura", "type": "Adventure", "system": "dnd5e",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } }
+  ]
+}

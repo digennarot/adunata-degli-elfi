@@ -1,0 +1,27 @@
+/* Riquadri della guida dentro le pagine del diario */
+.ade { --ade-red: #8c1126; --ade-acc: #8c1126; --ade-soft: color-mix(in srgb, currentColor 9%, transparent); --ade-line: color-mix(in srgb, currentColor 25%, transparent); }
+.theme-dark .ade { --ade-acc: #ff9d8a; }
+.ade .read { background: var(--ade-red); color: #fff3ea; padding: 12px 16px; font-style: italic; margin: 0 0 1em; }
+.ade .read p:last-child, .ade .box > :last-child { margin-bottom: 0; }
+.ade .box { background: var(--ade-soft); padding: 10px 16px; margin: 0 0 1em; }
+.ade .box .t, .ade .box summary { font-weight: 800; font-size: 1.15em; color: var(--ade-acc); margin-bottom: .4em; }
+.ade .box summary { cursor: pointer; }
+.ade .box.warning { border: 2px solid var(--ade-acc); }
+.ade .box.combat { border-block: 3px solid var(--ade-acc); }
+.ade .dialogo .quando { color: var(--ade-acc); margin-top: 1em; }
+.ade .scroll { overflow-x: auto; margin-bottom: 1em; }
+.ade table { border-collapse: collapse; width: 100%; background: none; border: 0; }
+.ade th, .ade td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--ade-line); }
+.ade th { color: var(--ade-acc); }
+.ade figure { margin: 0 0 1em; }
+.ade figure img, .ade .foto img { display: block; width: 100%; height: auto; border: 0; }
+.ade figcaption { font-weight: 700; padding-top: 6px; }
+.ade .foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; margin-bottom: 1em; }
+.ade-tot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.ade-tot div { background: var(--ade-red); color: #fff3ea; padding: 10px 12px; }
+.ade-tot strong { display: block; font-size: 2em; line-height: 1.1; }
+.ade-lista label { display: flex; gap: 10px; align-items: center; min-height: 36px; border-bottom: 1px solid var(--ade-line); padding: 4px 0; cursor: pointer; }
+.ade-lista input { flex: none; }
+.ade-lista span { flex: 1; }
+.ade-lista b { flex: none; color: var(--ade-acc); }
+.ade-fiducia button { width: auto; margin-top: 12px; }
