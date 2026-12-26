@@ -821,11 +821,13 @@ Se i giocatori vengono sconfitti, Maiev e le sentinelle arrivano in tempo per lo
 
 ### B6c. La prima sera
 
-Dopo l'agguato nessuno riesce a dormire. Attorno al fuoco ci sono Lor'themar, Umbric, Shandris e Maiev, ognuno a distanza dagli altri. I giocatori ne scelgono due.
+Dopo l'agguato nessuno riesce a dormire. Attorno al fuoco ci sono Lor'themar, Umbric, Thalyssra, Shandris e Maiev, ognuno a distanza dagli altri. I giocatori ne scelgono due.
 
 - **Lor'themar** affila una spada che non ne ha bisogno. Se gli chiedono che cosa pensa di Shandris, risponde: «Che ha ragione. È una posizione scomoda, da questa parte.»
 - **Umbric** ascolta qualcosa che gli altri non sentono. Se gli chiedono dell'esilio, racconta di quando lui e Rommath, da ragazzi, rubarono un libro proibito. «Lui lo restituì. Io l'avevo già letto.»
 - **Shandris** scrive alle famiglie delle sentinelle ferite. Se ha letto la lapide, chiede ai giocatori di aiutarla con una lettera.
+- **Thalyssra** rilegge le lettere arrivate da Suramar e ride un po' troppo. Se le chiedono che cosa dicono, risponde: «Che va tutto bene.» Se insistono, ammette che nessuna parla di soldati.
+- **Maiev** fa il giro degli Antichi, da sola. Se in [B6a](#B6a.%20%C2%ABE%20voi%3F%C2%BB) nessuno le ha chiesto «E tu?», questa è la seconda occasione: vale quanto detto lì.
 
 All'alba i tre Antichi sono in piedi. **I personaggi salgono al 6º livello.**
 
@@ -862,6 +864,14 @@ All'alba i tre Antichi sono in piedi. **I personaggi salgono al 6º livello.**
 > **Se propongono una frase**
 >
 > **Shandris:** «Meglio della mia.» _La copia._ «Voi a chi scrivete?»
+>
+> **Thalyssra, con le lettere**
+>
+> **Thalyssra:** «Sentite questa: “Tutto procede nel migliore dei modi.” A Suramar nessuno scrive così. Di solito ci lamentiamo del vino.»
+>
+> **Maiev, se qualcuno la raggiunge**
+>
+> **Maiev:** «Avete combattuto per alberi che non sono vostri.» _Una pausa._ «L'ho contato.»
 
 # Arco C. Seppellire Dalaran
 
@@ -1027,7 +1037,7 @@ Dopo l'epurazione la nave di Elleane trasportò i prigionieri. A metà del viagg
 
 - Se i giocatori **la accusano**, smette di ridere: «Avete il libro. La marea cambia tra poco.» Per riaprire il discorso serve Persuasione con CD 17.
 - Se **le lasciano una via d'uscita**, per esempio raccontando qualcosa di cui si vergognano loro, va in cabina e torna con la pagina piegata in quattro. La portava addosso. Consegna anche la lista dei prigionieri: con quella, i morti di [C4](#C4.%20Riposo%20per%20gli%20irrequieti) hanno un nome.
-- Se **fanno finta di niente**, possono tenersi il Libro com'è. Se ne accorgerà Aethas.
+- Se **fanno finta di niente**, possono tenersi il Libro com'è. Se ne accorgerà Aethas, alla porta ([C5](#C5.%20Il%20Sentiero%20dell%27Alba)).
 
 **Il Libro vale +1 Fiducia**, con o senza la pagina.
 
@@ -1238,6 +1248,7 @@ Ha tre obiezioni. **I giocatori devono superarne almeno due**, ciascuna con una 
 - Se i giocatori gli dicono **dov'è sepolta Saelith**, perde il filo. La conosceva. Hanno vantaggio alla prova successiva.
 - Se **Arator** non ha avuto la sua svolta, difende la zia con argomenti falsi e Aethas li smonta: la prima obiezione passa a CD 17.
 - Se **lo umiliano** o lo minacciano, si fa da parte con un inchino: ha già perso così una volta. Vale come un fallimento.
+- Se mostrano il **Libro senza la pagina**, Aethas lo sfoglia fino allo strappo e lo richiude: la seconda obiezione passa a CD 17.
 
 Se riescono, è Aethas ad aprire, con le sue mani: **+1 Fiducia**. Se falliscono, l'ordine arriva da Lor'themar, dall'alto delle mura. La porta si apre lo stesso e Aethas se ne va senza voltarsi.
 
@@ -1276,6 +1287,10 @@ Se i giocatori **cercano un'altra strada**, per esempio far entrare i Quel'dorei
 > **Se mostrano la pagina strappata**
 >
 > **Aethas:** «“Nessun figlio del regno ne bandisca un altro.”» _Legge due volte._ «L'aveva scritto. L'aveva scritto, e nessuno di noi si è preso la briga di controllare.»
+>
+> **Se mostrano il Libro senza la pagina**
+>
+> **Aethas:** «Qui manca un foglio. Di solito si strappano le pagine che danno torto a qualcuno.» _Lo richiude._ «A chi, stavolta?»
 >
 > **Se mostrano la Corona**
 >
