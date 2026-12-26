@@ -17,7 +17,7 @@ Materiale amatoriale non ufficiale, senza legami con Blizzard Entertainment o Wi
 
 ## Modulo per Foundry VTT
 
-La cartella `foundry` contiene lo script che trasforma la guida nel modulo «L'Eclissi di Lunargenta» per Foundry VTT 14 con il sistema dnd5e: diario del master, cinque mostri, quattro tesori e nove scene.
+La cartella `foundry` contiene lo script che trasforma la guida nel modulo «L'Eclissi di Lunargenta» per Foundry VTT 14 con il sistema dnd5e: diario del master, cinque mostri, diciotto personaggi non giocanti, quattro tesori e nove scene.
 
 Con Foundry chiuso:
 

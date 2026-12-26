@@ -34,6 +34,11 @@ def one(s, a, b):
 
 
 G = (ROOT / "adunata-degli-elfi.html").read_text(encoding="utf-8")
+# Frasi che parlano della pagina web: in Foundry direbbero il falso.
+G = one(G, "Toccalo per aprirlo grande, da solo, e mostralo", "Mostralo")
+G = one(G, " I file sono nella cartella <code>mappe/storia</code>.", "")
+G, n = re.subn(r", nel file (<a href=\"personaggi-pronti\.html\"[^>]*>)personaggi-pronti\.html</a>,", r" (\1qui le schede</a>)", G)
+assert n == 1
 F = {t: fid("folder" + t) for t in ("JournalEntry", "Actor", "Item", "Scene")}
 PREGEN = fid("entry/pregens")
 
@@ -113,10 +118,10 @@ def fix(s, sec, entry, page):
     s = re.sub(r"<svg([^>]*)>.*?</svg>", svg_to_img(sec, entry, page), s, flags=re.S)
     s = re.sub(r"<!--S:([\w-]+)-->(.*?</figure>)",
                lambda m: m[2] + "<p>%s</p>" % link("Scene." + fid("scene" + m[1]), "Apri la scena per i giocatori"), s, flags=re.S)
-    s = re.sub(r'<a href="mappe/storia/[^"]+">(<img[^>]*>)</a>', r"\1", s)
+    s = re.sub(r'<a href="mappe/storia/[^"]+"[^>]*>(.*?)</a>', r"\1", s, flags=re.S)  # il file si aprirebbe fuori da Foundry
     s = s.replace('src="mappe/storia/', f'src="{MOD}/assets/storia/')
     s = re.sub(r'<a href="#([^"]+)">(.*?)</a>', page_link, s, flags=re.S)
-    s = re.sub(r'<a href="personaggi-pronti\.html[^"]*">(.*?)</a>', lambda m: link("JournalEntry." + PREGEN, m[1]), s, flags=re.S)
+    s = re.sub(r'<a href="personaggi-pronti\.html[^>]*>(.*?)</a>', lambda m: link("JournalEntry." + PREGEN, m[1]), s, flags=re.S)
     s = re.sub(r"\(<i>(%s)</i>\)" % "|".join(SRD), lambda m: "(%s)" % link("Compendium.dnd5e.actors24.Actor." + SRD[m[1].lower()], m[1]), s, flags=re.I)
     s = combat_links(s)
     return f'<div class="ade">{s.strip()}</div>'
@@ -225,6 +230,34 @@ ACTORS = [
 ]
 assert len(ACTORS) == len(BOX)
 
+# --- Personaggi non giocanti (Appendice 1): scheda senza statistiche, solo profilo e segnalino ----------------------
+PNG_FOLDER = fid("folder/png")
+PNG_ENTRY = next(e for e in entries if e["sec"] == "png")
+PNGS, PAGE_ACTORS = [], {}
+
+
+def png(name, bio):
+    PNGS.append({"_id": fid("png" + name), "name": name, "type": "npc", "img": "icons/svg/mystery-man.svg", "folder": PNG_FOLDER, "sort": 0,
+                 "system": {"details": {"cr": 0, "type": {"value": "humanoid"}, "biography": {"value": bio}},
+                            "source": {"custom": "Adunata degli Elfi", "rules": "2024"}},
+                 "items": [], "effects": [], "flags": {}, "ownership": {"default": 0}, "_stats": STATS,
+                 "prototypeToken": {"name": name, "actorLink": True, "disposition": 1, "displayName": 30,
+                                    "texture": {"src": "icons/svg/mystery-man.svg"}}})
+    return PNGS[-1]
+
+
+for p in PNG_ENTRY["pages"]:
+    here = "<p>%s</p>" % link("JournalEntry.%s.JournalEntryPage.%s" % (PNG_ENTRY["_id"], p["_id"]), "Apri nel diario")
+    if p["level"] == 2:  # un profilo: mostro già schedato, oppure uno o due PNG («Rommath e Umbric»)
+        first = p["name"].split()[0].rstrip(",")
+        PAGE_ACTORS[p["_id"]] = ([a for a in ACTORS if a["name"].split()[0].rstrip(",") == first]
+                                 or [png(n, fix(p["raw"], "png", PNG_ENTRY["_id"], p["_id"]) + here) for n in p["name"].split(" e ")])
+    elif p["name"] == "PNG di supporto":
+        for name, who, how in re.findall(r"<tr><td[^>]*><b>(.*?)</b></td><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td></tr>", p["raw"]):
+            a = png(name, f"<p><b>Chi è.</b> {who}.</p><p><b>Come recitarlo.</b> {how}.</p>{here}")
+            p["raw"] = one(p["raw"], f"<b>{name}</b></td>", "<b>%s</b></td>" % link("Actor." + a["_id"], name))
+assert len(PNGS) == 18 and len(PAGE_ACTORS) == 11, (len(PNGS), len(PAGE_ACTORS))
+
 # --- Tesori (Appendice 3) ------------------------------------------------------------------------------------------
 TREASURE = dict(re.findall(r"<p><b>([^<]+)</b> (\(.*?)</p>", next(e for e in entries if e["sec"] == "tesori")["pages"][0]["raw"], re.S))
 LONG_REST = {"max": "1", "spent": 0, "recovery": [{"period": "lr", "type": "recoverAll"}]}
@@ -273,6 +306,8 @@ for n, e in enumerate(entries):
     pages = []
     for i, p in enumerate(e["pages"]):
         s = p["raw"]
+        if p["_id"] in PAGE_ACTORS:
+            s = "<p><b>Scheda:</b> %s</p>" % ", ".join(link("Actor." + a["_id"], a["name"]) for a in PAGE_ACTORS[p["_id"]]) + s
         if e["sec"] == "fiducia" and 'id="tot"' in s:
             s = re.sub(r'<div id="tot".*?</button>', fiducia_fallback, s, count=1, flags=re.S)
         if e["sec"] == "statistiche":
@@ -321,24 +356,25 @@ for i, ((w, h), (f, name)) in enumerate(MAPS.items()):
 # --- Avventura -----------------------------------------------------------------------------------------------------
 folders = [{"_id": i, "name": "L'Eclissi di Lunargenta", "type": t, "folder": None, "sorting": "m", "sort": 0, "color": "#8c1126",
             "flags": {}, "_stats": STATS} for t, i in F.items()]
+folders.append({**folders[0], "_id": PNG_FOLDER, "name": "Personaggi non giocanti", "type": "Actor", "folder": F["Actor"]})
 adventure = {
     "_id": fid("adventure"), "name": "L'Eclissi di Lunargenta", "img": f"{MOD}/assets/storia/01-il-tavolo-del-consiglio.jpg",
     "caption": "<p>Un'avventura amatoriale per D&amp;D 5e (regole 2024) ad Azeroth. 4 personaggi, dal livello 5 al 7, circa 6 sessioni.</p>",
     "description": "<p>Importa l'avventura per avere il diario del master (un capitolo per arco, una pagina per scena), i cinque mostri "
-                   "originali, i quattro tesori e nove scene con le mappe. Comincia da «Prima di cominciare».</p>",
-    "journal": journal, "actors": ACTORS, "items": ITEMS, "scenes": scenes, "folders": folders,
+                   "originali, diciotto personaggi non giocanti con segnalino, i quattro tesori e nove scene con le mappe. Comincia da «Prima di cominciare».</p>",
+    "journal": journal, "actors": ACTORS + PNGS, "items": ITEMS, "scenes": scenes, "folders": folders,
     "combats": [], "tables": [], "macros": [], "cards": [], "playlists": [], "folder": None, "sort": 0, "flags": {}, "_stats": STATS}
 
 # --- Controlli e scrittura -----------------------------------------------------------------------------------------
 blob = json.dumps(adventure, ensure_ascii=False)
 known = ({"JournalEntry." + j["_id"] for j in journal} | {f'JournalEntry.{j["_id"]}.JournalEntryPage.{p["_id"]}' for j in journal for p in j["pages"]}
-         | {"Actor." + a["_id"] for a in ACTORS} | {"Item." + i["_id"] for i in ITEMS} | {"Scene." + s["_id"] for s in scenes}
+         | {"Actor." + a["_id"] for a in ACTORS + PNGS} | {"Item." + i["_id"] for i in ITEMS} | {"Scene." + s["_id"] for s in scenes}
          | {"Compendium.dnd5e.actors24.Actor." + i for i in SRD.values()})
 links = re.findall(r"@UUID\[([^\]]+)\]", blob)
 assert not [x for x in links if x not in known], [x for x in links if x not in known][:5]
 ids = re.findall(r'"_id": "([^"]+)"', blob)
 assert all(len(i) == 16 for i in ids) and len(ids) == len(set(ids)), "id doppi o malformati"
-for bad in ("<svg", "<script", "<nav"):
+for bad in ("<svg", "<script", "<nav", 'href=\\"mappe', 'href=\\"personaggi', 'href=\\"#'):
     assert bad not in blob, (bad, blob[blob.index(bad) - 200:blob.index(bad) + 200])
 files = {x for x in re.findall(r'%s/([^"\\]+)' % MOD, blob)}
 
