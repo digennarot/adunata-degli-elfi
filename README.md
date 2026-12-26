@@ -26,3 +26,5 @@ python foundry/build.py
 ```
 
 Il modulo finisce nella cartella `Data/modules/eclissi-di-lunargenta` di Foundry. Nel mondo di gioco attiva il modulo, apri il compendio «L'Eclissi di Lunargenta» e importa l'avventura. Dopo una modifica alla guida, rilancia lo script e importa di nuovo: le voci vengono aggiornate, non duplicate.
+
+I ritratti in `mappe/ritratti` sono illustrazioni ufficiali dalla wiki di Warcraft e screenshot del gioco da Wowhead (immagini © Blizzard), come quelli in `mappe/storia`: solo per uso personale, da non ripubblicare. I personaggi senza screenshot usano le illustrazioni incluse nel sistema dnd5e.

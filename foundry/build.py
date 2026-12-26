@@ -258,6 +258,20 @@ for p in PNG_ENTRY["pages"]:
             p["raw"] = one(p["raw"], f"<b>{name}</b></td>", "<b>%s</b></td>" % link("Actor." + a["_id"], name))
 assert len(PNGS) == 18 and len(PAGE_ACTORS) == 11, (len(PNGS), len(PAGE_ACTORS))
 
+# --- Ritratti: screenshot da Wowhead in mappe/ritratti; per chi non ne ha, le illustrazioni incluse in dnd5e ---------
+ART_DND = {"Cyrna": "humanoid/Scout", "Saelith": "undead/Ghost", "Nal'thuriss, Araldo della Schiera": "aberration/LightDevourer",
+           "Evocatore del Vuoto": "humanoid/CultFanatic", "Gemma di Guerra": "plant/TwigBlight"}
+STEMS = [f.stem for f in (ROOT / "mappe/ritratti").glob("*.jpg")]
+for a in ACTORS + PNGS:
+    if a["name"] in ART_DND:
+        a["img"] = token = f"systems/dnd5e/tokens/{ART_DND[a['name']]}.webp"
+        assert (OUT.parent.parent / token).is_file(), token
+    else:
+        slug = re.sub(r"[^a-z]+", "-", a["name"].lower()).strip("-")
+        stem, = [x for x in STEMS if slug.startswith(x)]
+        a["img"], token = f"{MOD}/assets/ritratti/{stem}.jpg", f"{MOD}/assets/ritratti/segnalini/{stem}.jpg"
+    a["prototypeToken"]["texture"]["src"] = token
+
 # --- Tesori (Appendice 3) ------------------------------------------------------------------------------------------
 TREASURE = dict(re.findall(r"<p><b>([^<]+)</b> (\(.*?)</p>", next(e for e in entries if e["sec"] == "tesori")["pages"][0]["raw"], re.S))
 LONG_REST = {"max": "1", "spent": 0, "recovery": [{"period": "lr", "type": "recoverAll"}]}
@@ -379,7 +393,8 @@ for bad in ("<svg", "<script", "<nav", 'href=\\"mappe', 'href=\\"personaggi', 'h
 files = {x for x in re.findall(r'%s/([^"\\]+)' % MOD, blob)}
 
 shutil.rmtree(OUT, ignore_errors=True)
-for sub, pattern in (("mappe", "mappe/*.png"), ("master", "mappe/master/*.svg"), ("trame", "mappe/trame/*.svg"), ("storia", "mappe/storia/*.jpg")):
+for sub, pattern in (("mappe", "mappe/*.png"), ("master", "mappe/master/*.svg"), ("trame", "mappe/trame/*.svg"), ("storia", "mappe/storia/*.jpg"),
+                     ("ritratti", "mappe/ritratti/*.jpg"), ("ritratti/segnalini", "mappe/ritratti/segnalini/*.jpg")):
     (OUT / "assets" / sub).mkdir(parents=True)
     for f in ROOT.glob(pattern):
         shutil.copy2(f, OUT / "assets" / sub / f.name)
